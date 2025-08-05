@@ -9,7 +9,7 @@ public class AdalTokenAcquirer
     public List<string> Scopes { get; set; } = [];
 
 
-    public async Task<string> GetAzureDevOpsAccessTokenAsync()
+    public async Task<AuthenticationResult> GetAzureDevOpsAccessTokenAsync()
     {
         string aadAuthority = $"https://login.microsoftonline.com/{TenantId}";
 
@@ -30,6 +30,6 @@ public class AdalTokenAcquirer
                               .ExecuteAsync();
 
 
-        return result.AccessToken;
+        return result;
     }
 }
