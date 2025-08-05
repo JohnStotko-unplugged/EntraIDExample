@@ -1,6 +1,4 @@
 using Microsoft.Identity.Client;
-using System;
-using System.Threading.Tasks;
 
 public class AdalTokenAcquirer
 {

@@ -21,7 +21,5 @@ Console.WriteLine(accessToken.TokenType);
 Console.WriteLine(accessToken.Account.Username);
 Console.WriteLine(accessToken.ExpiresOn);
 
-// TODO add example of how to use that access token with an http client.
-
 Console.WriteLine("Press any key to exit...");
 Console.ReadKey();
