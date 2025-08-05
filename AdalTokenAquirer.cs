@@ -4,19 +4,21 @@ using System.Threading.Tasks;
 
 public class AdalTokenAcquirer
 {
-    private const string ClientId = "YOUR_CLIENT_ID"; // Register your app in Azure AD
-    private const string TenantId = "YOUR_TENANT_ID"; // Or "common" for multi-tenant apps
-    private const string AadAuthority = $"https://login.microsoftonline.com/{TenantId}";
-    private const string AzureDevOpsResourceId = "499b84ac-1321-427f-aa17-267ca6975798"; // Azure DevOps resource ID
+    public string ClientId { get; init; } = String.Empty;
+    public string TenantId { get; init; } = String.Empty;
+    public List<string> Scopes { get; set; } = [];
+
 
     public async Task<string> GetAzureDevOpsAccessTokenAsync()
     {
+        string aadAuthority = $"https://login.microsoftonline.com/{TenantId}";
+
         var app = PublicClientApplicationBuilder.Create(ClientId)
-            .WithAuthority(AadAuthority)
+            .WithAuthority(aadAuthority)
             .WithRedirectUri("http://localhost") // Or your registered redirect URI
             .Build();
 
-        string[] scopes = { $"{AzureDevOpsResourceId}/.default" };
+        string[] scopes = Scopes.ToArray();
 
         AuthenticationResult result;
 

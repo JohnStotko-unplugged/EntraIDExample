@@ -28,7 +28,13 @@ public class AdalTokenAcquirer
             .WithRedirectUri("http://localhost") // Or your registered redirect URI
             .Build();
 
-        string[] scopes = { $"{AzureDevOpsResourceId}/.default" };
+
+
+        string[] scopes = 
+        { 
+            //$"{AzureDevOpsResourceId}/.default",
+            "User.Read.All"
+        };
 
         AuthenticationResult result;
         try
@@ -47,4 +53,14 @@ public class AdalTokenAcquirer
         return result.AccessToken;
     }
 }
+```
+
+# Use of Secrets Managment tool
+
+https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-9.0&tabs=windows
+
+```
+dotnet user-secrets set "AzureClientId" "<your client id>"
+dotnet user-secrets set "AzureTenantId" "<your tenant id>"
+
 ```
